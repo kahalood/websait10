@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>موقعي الشخصي</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:ital,wght@0,300;0,400;600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --bg2:#081226; /* darker */
+      --accent:#7c3aed; /* violet */
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.6);
+      --card-radius:18px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Cairo', 'Inter', system-ui, sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));-webkit-font-smoothing:antialiased;}
+    .container{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px}
+
+    header{width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(99,102,241,0.18));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:20px;box-shadow:0 6px 30px rgba(124,58,237,0.12), inset 0 -4px 10px rgba(0,0,0,0.2)}
+    .site-title{color:white;font-weight:700;font-size:18px}
+    nav{display:flex;gap:14px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;transition:all .18s}
+    nav a:hover{background:rgba(255,255,255,0.03);color:white;transform:translateY(-2px)}
+
+    .card{width:100%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter:blur(6px);border-radius:var(--card-radius);padding:28px;display:grid;grid-template-columns:1fr 380px;gap:24px;box-shadow:0 10px 40px rgba(2,6,23,0.6) }
+
+    .hero{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+    .hero h1{margin:0;color:white;font-size:34px;line-height:1.02}
+    .hero p{margin:0;color:var(--muted);max-width:62ch}
+    .buttons{display:flex;gap:12px;margin-top:8px}
+    .btn{padding:10px 14px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);text-decoration:none;font-weight:600;transition:all .15s}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#4f46e5);color:white;border:none;box-shadow:0 8px 30px rgba(79,70,229,0.12)}
+    .btn:hover{transform:translateY(-3px)}
+
+    /* Clock column */
+    .clock-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .clock-face{width:300px;height:300px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.02), transparent 15%), linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.12));box-shadow:inset 0 8px 30px rgba(0,0,0,0.6), 0 10px 40px rgba(2,6,23,0.6)}
+    .mark{position:absolute;width:8px;height:32px;left:50%;transform-origin:50% 120px;border-radius:4px;background:rgba(255,255,255,0.06)}
+    .hand{position:absolute;left:50%;top:50%;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(90deg);}
+    .hand.hour{width:8px;height:90px;border-radius:8px;background:linear-gradient(180deg,var(--accent),#4f46e5);box-shadow:0 8px 18px rgba(124,58,237,0.28)}
+    .hand.min{width:6px;height:120px;border-radius:6px;background:linear-gradient(180deg,#0ea5e9, #06b6d4);box-shadow:0 8px 18px rgba(6,182,212,0.08)}
+    .hand.sec{width:3px;height:140px;border-radius:3px;background:linear-gradient(180deg,#fb7185,#f97316);box-shadow:0 8px 18px rgba(249,115,22,0.08)}
+    .hub{width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#fff,#ddd);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 5px 18px rgba(0,0,0,0.6)}
+
+    .digital{font-family:'Inter',sans-serif;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:center}
+    .time-large{font-size:22px;font-weight:700;color:white;letter-spacing:1px}
+    .date-small{font-size:13px;color:var(--muted)}
+    .tz{font-size:12px;color:var(--muted)}
+
+    footer{width:100%;max-width:1100px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .card{grid-template-columns:1fr;}
+      .clock-face{width:260px;height:260px}
+    }
+
+    /* subtle entrance animation */
+    .fade-in{opacity:0;transform:translateY(8px);animation:enter .6s ease forwards}
+    @keyframes enter{to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="fade-in">
+      <div class="brand">
+        <div class="logo">K</div>
+        <div>
+          <div class="site-title">Khaled AL-Kadah </div>
+          <div style="font-size:12px;color:var(--muted)">10 websait</div>
+        </div>
+      </div>
+      <nav class="fade-in">
+        <a href="#about">حول</a>
+        <a href="#work">أعمالي</a>
+        <a href="#contact" class="btn">تواصل</a>
+      </nav>
+    </header>
+
+    <main class="card fade-in" role="main">
+
+      <section class="hero">
+        <h1>مرحباً — أنا <span style="color:var(--accent)">خالد</span></h1>
+        <p>مصمم ومطور مواقع الكترونية , هذا موقع شخصي بسيط ومرن لعرض اعمالي وسيرتي الذاتيه  و لعرض  معلومات اتصالي  , يوجد في هذا الموقع ساعة ذكية تعبت كثير ببرمجتها وصناعتها وبس  😊</p>
+
+        <div class="buttons">
+          <a class="btn primary" href="#work">اطلع على أعمالي</a>
+          <a class="btn" href="#contact"> السيرة الذاتية </a>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:14px">الهم صلي وسلم وبارك على سيدنا محمد وعلى ال سيدنا محمد</div>
+      </section>
+
+      <aside class="clock-wrap" aria-label="الساعة" role="complementary">
+        <div class="clock-face" id="clockFace" aria-hidden="false">
+          <!-- marks -->
+        </div>
+
+        <div class="digital" aria-live="polite">
+          <div>
+            <div class="time-large" id="digitalTime">--:--:--</div>
+            <div class="date-small" id="digitalDate">---</div>
+          </div>
+          <div style="margin-left:auto;text-align:center">
+            <div class="tz">الوقت المحلي</div>
+            <button id="toggleBtn" class="btn" style="padding:6px 10px;margin-top:6px">تبديل: تناظرية/رقمية</button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <footer class="fade-in">
+      <div>© <span id="year"></span> Khaled — @CopyWrits</div>
+      <div> Made with Style —  Mosab AL-kadah</div>
+    </footer>
+  </div>
+
+  <script>
+    /* Build the marks for the clock */
+    const face = document.getElementById('clockFace');
+    for(let i=0;i<60;i++){
+      const el = document.createElement('div');
+      el.className = 'mark';
+      // Different size for hour marks
+      if(i%5===0) el.style.height = '26px', el.style.width='10px', el.style.background='rgba(255,255,255,0.09)';
+      const deg = i*6;
+      el.style.transform = `translate(-50%,-120px) rotate(${deg}deg)`;
+      face.appendChild(el);
+    }
+
+    // create hands
+    const hourHand = document.createElement('div'); hourHand.className='hand hour'; face.appendChild(hourHand);
+    const minHand = document.createElement('div'); minHand.className='hand min'; face.appendChild(minHand);
+    const secHand = document.createElement('div'); secHand.className='hand sec'; face.appendChild(secHand);
+    const hub = document.createElement('div'); hub.className='hub'; face.appendChild(hub);
+
+    // clock style for hands center alignment
+    hourHand.style.transform = 'translate(-50%,-100%) rotate(90deg)';
+    minHand.style.transform = 'translate(-50%,-100%) rotate(90deg)';
+    secHand.style.transform = 'translate(-50%,-100%) rotate(90deg)';
+
+    // Toggle visibility (user wants "on your taste" so we show both but allow toggle to hide analog)
+    const toggleBtn = document.getElementById('toggleBtn');
+    let analogVisible = true;
+    toggleBtn.addEventListener('click', ()=>{
+      analogVisible = !analogVisible;
+      face.style.display = analogVisible? 'flex' : 'none';
+      toggleBtn.textContent = analogVisible? 'إخفاء التناظرية' : 'إظهار التناظرية';
+    });
+
+    // Center the hands using CSS sizes based on face size
+    function updateHands(){
+      const now = new Date();
+      const s = now.getSeconds() + now.getMilliseconds()/1000;
+      const m = now.getMinutes() + s/60;
+      const h = now.getHours()%12 + m/60;
+
+      const sDeg = s * 6; // 360/60
+      const mDeg = m * 6;
+      const hDeg = h * 30; // 360/12
+
+      secHand.style.transform = `translate(-50%,-100%) rotate(${sDeg+90}deg)`;
+      minHand.style.transform = `translate(-50%,-100%) rotate(${mDeg+90}deg)`;
+      hourHand.style.transform = `translate(-50%,-100%) rotate(${hDeg+90}deg)`;
+    }
+
+    // Smooth animation with requestAnimationFrame
+    function tick(){
+      updateHands();
+      // digital
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,'0');
+      const m = String(now.getMinutes()).padStart(2,'0');
+      const s = String(now.getSeconds()).padStart(2,'0');
+      document.getElementById('digitalTime').textContent = `${h}:${m}:${s}`;
+      const options = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
+      document.getElementById('digitalDate').textContent = now.toLocaleDateString('ar-EG',options);
+      requestAnimationFrame(tick);
+    }
+
+    // start
+    document.getElementById('year').textContent = new Date().getFullYear();
+    requestAnimationFrame(tick);
+
+    // Accessibility: allow keyboard toggle
+    toggleBtn.addEventListener('keyup', (e)=>{ if(e.key==='Enter') toggleBtn.click(); });
+
+    // small enhancement: change accent based on hour for subtle theme shift
+    function updateAccent(){
+      const hour = new Date().getHours();
+      const root = document.documentElement.style;
+      if(hour>=6 && hour<18){ // day
+        root.setProperty('--accent','#06b6d4');
+      } else { // night
+        root.setProperty('--accent','#7c3aed');
+      }
+      // update hand colors
+      hourHand.style.background = `linear-gradient(180deg, var(--accent), rgba(0,0,0,0.12))`;
+    }
+    setInterval(updateAccent,1000*60*5);
+    updateAccent();
+
+  </script>
+</body>
+</html>
